@@ -141,6 +141,139 @@ void* bsearch(const void *key,
               int (*comp)(const void*, const void*) );
 ```
 
+## Demo Code
+
+### C
+
+```c
+
+int cmpBookByRating(const void *a, const void *b) {
+    const Book *x = (const Book *)a;
+    const Book *y = (const Book *)b;
+
+    if(x->averageRating > y->averageRating) {
+        return -1;
+    } else if(x->averageRating < y->averageRating) {
+        return 1;
+    } else {
+        return 0;
+    }
+
+}
+
+
+int cmpBookByTitle(const void *a, const void *b) {
+    const Book *x = (const Book *)a;
+    const Book *y = (const Book *)b;
+
+    return strcmp(x->title, y->title);
+}
+
+int cmpBookByAuthorTitle(const void *a, const void *b) {
+    const Book *x = (const Book *)a;
+    const Book *y = (const Book *)b;
+
+    int result = strcmp(x->author.lastName, y->author.lastName);
+    if(result == 0) {
+        result = strcmp(x->author.firstName, y->author.firstName);
+    }
+    if(result == 0) {
+        result = strcmp(x->title, y->title);
+    }
+    return result;
+
+}
+
+
+```
+
+```c
+
+    //print all of the book data read from the csv file:
+    for(int i=0; i<numBooks; i++) {
+        printBook(&books[i]);
+    }
+
+    printf("=================================================\n");
+
+    //sort by title...
+    qsort(books, numBooks, sizeof(Book), cmpBookByTitle);
+
+    for(int i=0; i<numBooks; i++) {
+        printBook(&books[i]);
+    }
+
+    printf("=================================================\n");
+
+    //sort by author/title...
+    qsort(books, numBooks, sizeof(Book), cmpBookByAuthorTitle);
+
+    for(int i=0; i<numBooks; i++) {
+        printBook(&books[i]);
+    }
+
+    printf("=================================================\n");
+
+
+    //sort by author/title...
+    qsort(books, numBooks, sizeof(Book), cmpBookByRating);
+
+    for(int i=0; i<numBooks; i++) {
+        printBook(&books[i]);
+    }
+
+    printf("=================================================\n");
+
+    //goal: find "Rogue Moon"
+    Book key;
+    initBook(&key, 0, "Rogue Moon", "", "", 0.0, 0);
+    qsort(books, numBooks, sizeof(Book), cmpBookByTitle);
+    Book *foundBook = (Book *) bsearch(&key, books, numBooks, sizeof(Book), cmpBookByTitle);
+    if(foundBook != NULL) {
+         printBook(foundBook);
+    } else {
+        printf("did not find the book!\n");
+    }
+
+```
+
+
+### Java
+
+```java
+//sort by author (last name/first name) then title
+Comparator<Book> cmpByAuthorTitle = new Comparator<>() {
+
+  @Override
+  public int compare(Book a, Book b) {
+    int result = a.getAuthor().getLastName().compareTo(b.getAuthor().getLastName());
+    if(result == 0) {
+      result = a.getAuthor().getFirstName().compareTo(b.getAuthor().getFirstName());
+    }
+    if(result == 0) {
+      result = a.getTitle().compareTo(b.getTitle());
+    }
+    return result;
+  }
+
+};
+
+Collections.sort(books, cmpByAuthorTitle);
+printBooks(books);
+
+Comparator<Book> cmpByRating = Comparator.comparing(Book::getAverageRating).reversed();
+Collections.sort(books, cmpByRating);
+printBooks(books);
+
+Comparator<Book> cmpByAuthorTitleRating = Comparator.comparing(Book::getAuthor)
+                                                .thenComparing(Book::getTitle)
+                                                .reversed()
+                                                .thenComparing(Book::getAverageRating)
+                                                .reversed();
+Collections.sort(books, cmpByRating);
+printBooks(books);
+```
+
 ```text
 
 

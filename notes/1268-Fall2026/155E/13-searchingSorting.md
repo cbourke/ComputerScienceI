@@ -123,6 +123,29 @@ void qsort(void *base,
 * `size` is the number of bytes each element in `base` takes: ie `sizeof()`
 * `compar` is a function pointer (more later) to your comparator; for now just know that you use the function's name
 
+### Searching with `bsearch`
+
+* Binary Search implementation
+* Signature:
+
+```c
+void *bsearch(const void *key,
+              const void *base,
+              size_t nel,
+              size_t size,
+              int (*compar)(const void *, const void *));
+```
+
+* `base` is now `const`: `bsearch` will not make changes to the array (it just searches)
+* New first argument: `key`: dummy structure instance with only the field(s) that you care about
+
+### Linear Searches
+
+* `lfind` - similar to `bsearch` but performs a linear search (does not require the array to be sorted)
+* `lsearch` - if the element is not found, it will *try* to insert it at the end
+
+
+
 ```text
 
 
