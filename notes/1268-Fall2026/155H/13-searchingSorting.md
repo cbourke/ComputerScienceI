@@ -274,6 +274,40 @@ Collections.sort(books, cmpByRating);
 printBooks(books);
 ```
 
+# More on Function Pointers & Generic Programming
+
+* How can we "pass" a function to another functions as a parameter so that that function can "use" (call) the passed function
+* Doing so is generally referred to as a "callback" (a function passed to another function is the "callback" and the function invoking it "calls it back")
+  * GUI = Graphical User Interface: you define a "submit" button
+  * Example: sorting/searching: you pass in a comparator to order two elements
+  * `Integrate(f, a, b)` function that runs another function `f`
+* In memory: a function is simply code that is stored in memory
+* Ie the function is stored at a particular memory address (in the stack)
+* You can thus create a *pointer* to the memory location that contains a function: a function pointer
+
+```c
+
+  //create a pointer called ptrToFunc that can
+  // point to any function that returns an integer
+  // and takes three arguments: (int, double, char)
+  int (*ptrToFunc)(int, double, char);
+
+  //create a pointer that can point to a math function:
+  //. sin, cos, sqrt: takes a double adn returns a double
+  double (*mathFuncPtr)(double) = NULL;
+
+  //make mathFuncPtr point to sin:
+  mathFuncPtr = sin;
+
+  double y = runMath(3.14159/2.0, mathFuncPtr);
+  printf("y = %f\n", y);
+
+  mathFuncPtr = sqrt;
+  y = runMath(3.14159/2.0, mathFuncPtr);
+  printf("y = %f\n", y);
+
+```
+
 ```text
 
 

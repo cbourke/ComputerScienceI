@@ -144,6 +144,60 @@ void *bsearch(const void *key,
 * `lfind` - similar to `bsearch` but performs a linear search (does not require the array to be sorted)
 * `lsearch` - if the element is not found, it will *try* to insert it at the end
 
+## More On Function Pointers
+
+* How/why do we "pass" a function to another functions as a parameter so that that function can "use" (call) the passed function
+* Doing so is generally referred to as a "callback" (a function passed to another function is the "callback" and the function invoking it "calls it back")
+  * GUI = Graphical User Interface: suppose there is a "submit" button
+  * Searching/sorting: you pass in a comparator
+  * `Integrate(f, a, b)` function that runs another function `f`
+* But: a function is simply code that is stored in memory
+* Pointers refer to memory addresses, functions are also stored in memory
+* A pointer to a memory location that contains code for a function: *function pointer*
+* Function pointers enable "generic programming": you only ever have to write ONE `qsort` or `bsearch`, etc. or a generic "filter" function:
+
+### Misc Sorting/Searching Things
+
+#### Stability
+
+* A sorting algorithm is *stable* if it never transposes (swaps) two elements that are equal from the original ordering
+* Ex:
+  $$10, 3_a, 4, 3_b$$
+* A stable sorting algorithm would result in:
+  $$3_a, 3_b, 4, 10$$
+* An unstable sorting algorithm may produce:
+  $$3_b, 3_a, 4, 10$$
+* Is selection sort a stable sorting algorithm? Depends: $<$ or $\leq$
+* Quick Sort: unstable
+* Selection: unstable
+
+#### Natural vs Artificial orderings
+
+* Consider sorting students by "year": `"Freshman", "Sophomore", "Junior", "Senior"` (artificial ordering)
+* However the "natural" ordering would be "Freshman", "Junior", "Senior", "Sophomore": this is a "lexiographic" ordering (ASCII table ordering)
+
+```c
+typedef enum {
+  FRESHMAN,
+  SOPHOMORE,
+  JUNIOR,
+  SENIOR,
+} SchoolYear;
+
+const char *schoolYearToStr(SchoolYear s) {
+
+  char names[4][100] = {
+    "Freshman",
+    "Sophomore",
+    "Junior",
+    "Senior"
+  };
+
+  return name[s];
+
+}
+
+```
 
 
 ```text
